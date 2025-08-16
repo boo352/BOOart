@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BOOart — منصة عرض الصور والتصميمات الفنية</title>
+  <meta name="description" content="منصة BOOart لعرض الأعمال الفنية والصور والتصميمات — ارفع أعمالك، كوّن معرضك، وشارك إبداعك.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preload" href="assets/logo.png" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="شعار BOOart" class="logo" />
+        <div class="brand-text">
+          <h1>BOOart</h1>
+          <p class="tagline">منصّة للفن الجميل والروح اللطيفة 👻</p>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="أوامر عليا">
+        <button id="openUpload" class="btn primary">رفع عمل</button>
+        <button id="openAbout" class="btn ghost">عن المنصة</button>
+        <a class="btn link" href="#explore">استكشف</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="مرشحات وبحث">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="ابحث عن عمل فني… (اسم/وسم/فنان)" aria-label="بحث">
+      </div>
+      <div class="filters">
+        <select id="categoryFilter" aria-label="تصفية حسب الفئة">
+          <option value="">كل الفئات</option>
+          <option>رسم رقمي</option>
+          <option>شعارات</option>
+          <option>تصوير</option>
+          <option>كولاج</option>
+          <option>خلفيات</option>
+          <option>رسوم متحركة</option>
+        </select>
+        <select id="sortSelect" aria-label="فرز">
+          <option value="newest">الأحدث</option>
+          <option value="oldest">الأقدم</option>
+          <option value="az">أ-ي (الاسم)</option>
+          <option value="za">ي-أ (الاسم)</option>
+          <option value="likes">الأعلى إعجابًا</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="explore" class="gallery" aria-live="polite">
+      <!-- البطاقات ستُحقن عبر جافاسكريبت -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="" class="logo small" />
+        <strong>BOOart</strong> — منصة عرض الصور والتصميمات الفنية.
+      </div>
+      <div class="footer-links">
+        <a href="#" id="openTerms">الشروط</a>
+        <a href="#" id="openPrivacy">الخصوصية</a>
+        <a href="#" id="exportData">تصدير البيانات</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة رفع -->
+  <dialog id="uploadDialog" class="modal">
+    <form method="dialog" id="uploadForm" class="modal-card" enctype="multipart/form-data">
+      <header class="modal-header">
+        <h2>رفع عمل جديد</h2>
+        <button class="icon-btn" value="cancel" aria-label="إغلاق">✕</button>
+      </header>
+
+      <div class="modal-body grid">
+        <label class="field">
+          <span>صورة العمل</span>
+          <input type="file" id="fileInput" accept="image/*" required />
+        </label>
+
+        <label class="field">
+          <span>اسم العمل</span>
+          <input type="text" id="titleInput" placeholder="مثال: Boo Logo" required />
+        </label>
+
+        <label class="field">
+          <span>اسم الفنان (اختياري)</span>
+          <input type="text" id="artistInput" placeholder="اسمك الفني" />
+        </label>
+
+        <label class="field">
+          <span>الفئة</span>
+          <select id="categoryInput" required>
+            <option value="">اختر فئة</option>
+            <option>رسم رقمي</option>
+            <option>شعارات</option>
+            <option>تصوير</option>
+            <option>كولاج</option>
+            <option>خلفيات</option>
+            <option>رسوم متحركة</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>وسوم (افصل بينها بفاصلة)</span>
+          <input type="text" id="tagsInput" placeholder="boo, art, cute" />
+        </label>
+
+        <label class="field col-2">
+          <span>وصف مختصر</span>
+          <textarea id="descInput" rows="3" placeholder="احكِ لنا عن عملك…"></textarea>
+        </label>
+
+        <div class="preview">
+          <strong>معاينة:</strong>
+          <div id="uploadPreview" class="preview-box"></div>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button class="btn" value="cancel">إلغاء</button>
+        <button id="saveArtwork" class="btn primary" value="default">حفظ وإضافة</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- عارض صورة -->
+  <dialog id="viewerDialog" class="viewer">
+    <button class="icon-btn close" value="close" aria-label="إغلاق">✕</button>
+    <img id="viewerImg" alt="عمل فني" />
+    <div class="viewer-meta">
+      <h3 id="viewerTitle"></h3>
+      <p id="viewerDesc"></p>
+      <div class="viewer-tags" id="viewerTags"></div>
+      <button id="likeBtn" class="btn small">إعجاب <span id="likeCount">0</span> ♥</button>
+    </div>
+  </dialog>
+
+  <!-- حوارات نصية بسيطة -->
+  <dialog id="textDialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <header class="modal-header">
+        <h2 id="textDialogTitle"></h2>
+        <button class="icon-btn" value="cancel" aria-label="إغلاق">✕</button>
+      </header>
+      <div class="modal-body" id="textDialogBody"></div>
+      <footer class="modal-footer">
+        <button class="btn" value="default">حسنًا</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
